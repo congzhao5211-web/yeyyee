@@ -27,7 +27,7 @@ const tracks: Track[] = [
     tag: "Neo Soul",
     cover: "cover-ruby",
     year: "2022",
-    src: "/audio/busking-in-the-sunlight.mp3",
+    src: "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/kdmUgfaajJ783BvFpHmMWgdLMzVmuxhF1PFDFMCl.mp3",
     vocal: "器乐",
   },
   {
@@ -39,7 +39,7 @@ const tracks: Track[] = [
     tag: "Lo-fi Soul",
     cover: "cover-cobalt",
     year: "2022",
-    src: "/audio/bus-stop.mp3",
+    src: "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/y2M3WImUyeD2ygRaNa9IsvcwjzlDPpO57bh90dmP.mp3",
     vocal: "器乐",
   },
   {
@@ -51,7 +51,7 @@ const tracks: Track[] = [
     tag: "Lo-fi Soul",
     cover: "cover-moss",
     year: "2022",
-    src: "/audio/busted-ac-unit.mp3",
+    src: "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/4BMpQmAdFMCQnZ1fyqZc0ZluDgJ3K59vCQjyJqWX.mp3",
     vocal: "器乐",
   },
   {
@@ -63,7 +63,7 @@ const tracks: Track[] = [
     tag: "Alternative R&B",
     cover: "cover-honey",
     year: "2022",
-    src: "/audio/nowhere-to-be.mp3",
+    src: "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/pjBLQLijlgMFGoDGgJKzmZpj93aBbmPXv8QZPYqm.mp3",
     vocal: "器乐",
   },
   {
@@ -75,7 +75,7 @@ const tracks: Track[] = [
     tag: "Slow Jam",
     cover: "cover-lilac",
     year: "2022",
-    src: "/audio/day-trips.mp3",
+    src: "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/8mlLtuhQCO7ohFxygnQb39fJBNNxM2iTjr6Bdrff.mp3",
     vocal: "器乐",
   },
   {
@@ -87,7 +87,7 @@ const tracks: Track[] = [
     tag: "Lo-fi Soul",
     cover: "cover-sunset",
     year: "2022",
-    src: "/audio/studio-apartment.mp3",
+    src: "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/u8bPQtcGMxlELVdu3Z44EBzVTB3rxJ9LJO9b71Os.mp3",
     vocal: "器乐",
   },
   {
@@ -99,7 +99,7 @@ const tracks: Track[] = [
     tag: "Alternative R&B",
     cover: "cover-night",
     year: "2022",
-    src: "/audio/sky-scrapers.mp3",
+    src: "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/JhXcLguUHstucNDm9lJZmK9WD9ZQpDHqI73fXLFr.mp3",
     vocal: "器乐",
   },
   {
@@ -111,7 +111,7 @@ const tracks: Track[] = [
     tag: "Neo Soul",
     cover: "cover-cream",
     year: "2022",
-    src: "/audio/moving-forward.mp3",
+    src: "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/IdkCbTfdqqPvA5UK4myb5qLVuLFjX3JKUUuNxcZT.mp3",
     vocal: "器乐",
   },
   {
