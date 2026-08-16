@@ -123,7 +123,7 @@ const tracks: Track[] = [
     tag: "Vocal R&B",
     cover: "cover-ruby",
     year: "2020",
-    src: "/audio/yesterday-otis-mcdonald.mp3",
+    src: "https://directory.audio/media/fc_local_media/audio_preview/otis-mcdonald-yesterday-dark.mp3",
     vocal: "人声",
   },
   {
@@ -135,7 +135,7 @@ const tracks: Track[] = [
     tag: "Vocal R&B",
     cover: "cover-cobalt",
     year: "2020",
-    src: "/audio/urban-lullaby.mp3",
+    src: "https://directory.audio/media/fc_local_media/audio_preview/jimmy-fontanez-doug-maxwell-urban-lullaby-calm.mp3",
     vocal: "人声采样",
   },
   {
@@ -147,7 +147,7 @@ const tracks: Track[] = [
     tag: "Neo Soul",
     cover: "cover-moss",
     year: "2020",
-    src: "/audio/erykah-otis-mcdonald.mp3",
+    src: "https://directory.audio/media/fc_local_media/audio_preview/otis-mcdonald-erykah-romantic.mp3",
     vocal: "人声采样",
   },
   {
@@ -159,7 +159,7 @@ const tracks: Track[] = [
     tag: "Funk & Soul",
     cover: "cover-honey",
     year: "2020",
-    src: "/audio/la-la-la-otis-mcdonald.mp3",
+    src: "https://directory.audio/media/fc_local_media/audio_preview/otis-mcdonald-la-la-la-happy.mp3",
     vocal: "人声",
   },
 ];
