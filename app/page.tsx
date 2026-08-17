@@ -173,15 +173,15 @@ const moods = [
 ];
 
 const officialArtists = [
-  { name: "The Weeknd", id: "1Xyo4u8uXC1ZmMpatF05PJ", lane: "Dark R&B", sample: "Starboy · Blinding Lights · Die For You", accent: "#55b9ff" },
-  { name: "SZA", id: "7tYKF4w9nC0nq9CsPZTHyP", lane: "Alternative R&B", sample: "Snooze · Kill Bill · Good Days", accent: "#88d7c4" },
-  { name: "Frank Ocean", id: "2h93pZq0e7k5yf4dywlkpM", lane: "Art R&B", sample: "Pink + White · Nights · Ivy", accent: "#f0a05c" },
-  { name: "Brent Faiyaz", id: "3tlXnStJ1fFhdScmQeLpuG", lane: "Contemporary R&B", sample: "ALL MINE · Clouded · Trust", accent: "#d58b96" },
-  { name: "Daniel Caesar", id: "20wkVLutqVOYrc0kxFs7rA", lane: "Neo Soul", sample: "Best Part · Get You · Always", accent: "#d6bd78" },
-  { name: "GIVĒON", id: "4fxd5Ee7UefO4CUXgwJ7IP", lane: "Soul Ballad", sample: "Heartbreak Anniversary · Like I Want You", accent: "#a1a9e4" },
-  { name: "Jhené Aiko", id: "5ZS223C6JyBfXasXxrRqOk", lane: "Dreamy R&B", sample: "Sativa · The Worst · While We're Young", accent: "#d6a9df" },
-  { name: "Miguel", id: "360IAlyVv4PCEVjgyMZrxK", lane: "Psychedelic Soul", sample: "Sure Thing · Adorn · Sky Walker", accent: "#ed846a" },
-  { name: "H.E.R.", id: "3Y7RZ31TRPVadSFVy1o8os", lane: "Modern Soul", sample: "Focus · Damage · Every Kind Of Way", accent: "#7ec5a1" },
+  { name: "The Weeknd", id: "1Xyo4u8uXC1ZmMpatF05PJ", lane: "Dark R&B", tracks: ["Starboy", "Blinding Lights", "Die For You"], accent: "#55b9ff" },
+  { name: "SZA", id: "7tYKF4w9nC0nq9CsPZTHyP", lane: "Alternative R&B", tracks: ["Snooze", "Kill Bill", "Good Days"], accent: "#88d7c4" },
+  { name: "Frank Ocean", id: "2h93pZq0e7k5yf4dywlkpM", lane: "Art R&B", tracks: ["Pink + White", "Nights", "Ivy"], accent: "#f0a05c" },
+  { name: "Brent Faiyaz", id: "3tlXnStJ1fFhdScmQeLpuG", lane: "Contemporary R&B", tracks: ["ALL MINE", "Clouded", "Trust"], accent: "#d58b96" },
+  { name: "Daniel Caesar", id: "20wkVLutqVOYrc0kxFs7rA", lane: "Neo Soul", tracks: ["Best Part", "Get You", "Always"], accent: "#d6bd78" },
+  { name: "GIVĒON", id: "4fxd5Ee7UefO4CUXgwJ7IP", lane: "Soul Ballad", tracks: ["Heartbreak Anniversary", "Like I Want You", "For Tonight"], accent: "#a1a9e4" },
+  { name: "Jhené Aiko", id: "5ZS223C6JyBfXasXxrRqOk", lane: "Dreamy R&B", tracks: ["Sativa", "The Worst", "While We're Young"], accent: "#d6a9df" },
+  { name: "Miguel", id: "360IAlyVv4PCEVjgyMZrxK", lane: "Psychedelic Soul", tracks: ["Sure Thing", "Adorn", "Sky Walker"], accent: "#ed846a" },
+  { name: "H.E.R.", id: "3Y7RZ31TRPVadSFVy1o8os", lane: "Modern Soul", tracks: ["Focus", "Damage", "Every Kind Of Way"], accent: "#7ec5a1" },
 ];
 
 const pageDestinations = [
@@ -211,6 +211,7 @@ export default function Home() {
   const [activeNav, setActiveNav] = useState("discover");
   const [panel, setPanel] = useState<Panel>(null);
   const [genresOpen, setGenresOpen] = useState(true);
+  const [artistsOpen, setArtistsOpen] = useState(true);
   const [searchOpen, setSearchOpen] = useState(false);
   const [officialArtistId, setOfficialArtistId] = useState(officialArtists[0].id);
 
@@ -308,6 +309,13 @@ export default function Home() {
     window.setTimeout(() => document.querySelector("#picks")?.scrollIntoView({ behavior: "smooth" }), 0);
   }
 
+  function selectOfficialArtist(id: string) {
+    setOfficialArtistId(id);
+    setActiveNav("artists");
+    setPanel(null);
+    window.setTimeout(() => document.querySelector("#artists")?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
+  }
+
   function goToPageResult(id: string) {
     setSearchOpen(false);
     document.querySelector(`#${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -347,6 +355,20 @@ export default function Home() {
           </div>
           <a className={activeNav === "moods" ? "nav-link active" : "nav-link"} href="#moods" onClick={() => selectNav("moods")}><span>02</span>情绪电台</a>
           <a className={activeNav === "chart" ? "nav-link active" : "nav-link"} href="#chart" onClick={() => selectNav("chart")}><span>03</span>本周热榜</a>
+          <p className="nav-label artist-label">精选歌手</p>
+          <div className="artist-nav-row">
+            <a className={activeNav === "artists" ? "nav-link active" : "nav-link"} href="#artists" onClick={() => selectNav("artists")}><span>A</span>欧美 R&B</a>
+            <button className="genre-toggle artist-toggle" type="button" aria-expanded={artistsOpen} aria-controls="artist-navigation" aria-label={artistsOpen ? "收起精选歌手" : "展开精选歌手"} onClick={() => setArtistsOpen((value) => !value)}>
+              <span aria-hidden="true">⌄</span>
+            </button>
+          </div>
+          <div className={artistsOpen ? "featured-artist-nav open" : "featured-artist-nav"} id="artist-navigation" aria-label="精选歌手" aria-hidden={!artistsOpen}>
+            {artistsOpen && officialArtists.map((artist, index) => (
+              <button className={artist.id === activeOfficialArtist.id ? "active" : ""} type="button" key={artist.id} data-artist-id={artist.id} onClick={() => selectOfficialArtist(artist.id)}>
+                <span>{artist.name}</span><small>{String(index + 1).padStart(2, "0")}</small>
+              </button>
+            ))}
+          </div>
           <p className="nav-label library-label">我的音乐</p>
           <a className={activeNav === "favorites" ? "nav-link active" : "nav-link"} href="#favorites" onClick={() => selectNav("favorites")}><span>04</span>我的收藏</a>
           <a className={activeNav === "recent" ? "nav-link active" : "nav-link"} href="#recent" onClick={() => selectNav("recent")}><span>05</span>最近播放</a>
@@ -497,7 +519,7 @@ export default function Home() {
             </div>
             <div className="artist-tabs" role="tablist" aria-label="选择 R&B 歌手">
               {officialArtists.map((artist, index) => (
-                <button className={artist.id === activeOfficialArtist.id ? "active" : ""} type="button" role="tab" aria-selected={artist.id === activeOfficialArtist.id} key={artist.id} onClick={() => setOfficialArtistId(artist.id)}>
+                <button className={artist.id === activeOfficialArtist.id ? "active" : ""} type="button" role="tab" aria-selected={artist.id === activeOfficialArtist.id} key={artist.id} data-artist-id={artist.id} data-artist-name={artist.name} data-artist-lane={artist.lane} data-artist-accent={artist.accent} data-artist-tracks={artist.tracks.join("|")} onClick={() => selectOfficialArtist(artist.id)}>
                   <small>{String(index + 1).padStart(2, "0")}</small><span>{artist.name}</span><i>{artist.lane}</i>
                 </button>
               ))}
@@ -506,9 +528,14 @@ export default function Home() {
               <div className="licensed-copy">
                 <span className="licensed-badge">正版嵌入音源</span>
                 <h3>{activeOfficialArtist.name}<br /><em>Top Tracks</em></h3>
-                <p>{activeOfficialArtist.sample}</p>
+                <p className="artist-sample">{activeOfficialArtist.tracks.join(" · ")}</p>
+                <div className="artist-song-links" aria-label={`${activeOfficialArtist.name} 精选歌曲`}>
+                  {activeOfficialArtist.tracks.map((track) => (
+                    <a href={`https://open.spotify.com/search/${encodeURIComponent(`${activeOfficialArtist.name} ${track}`)}`} target="_blank" rel="noreferrer" key={track}>{track} ↗</a>
+                  ))}
+                </div>
                 <p className="catalog-legal">商业歌曲不存储在本站，播放与版权信息由 Spotify 官方播放器提供。</p>
-                <a href={`https://open.spotify.com/artist/${activeOfficialArtist.id}`} target="_blank" rel="noreferrer">查看完整艺人页 ↗</a>
+                <a className="artist-profile-link" href={`https://open.spotify.com/artist/${activeOfficialArtist.id}`} target="_blank" rel="noreferrer">查看完整艺人页 ↗</a>
               </div>
               <div className="spotify-frame-wrap" key={activeOfficialArtist.id}>
                 <iframe
@@ -724,6 +751,10 @@ export default function Home() {
                 <a href="#discover" onClick={() => selectNav("discover")}><span>01</span>发现 R&B</a>
                 <div className="modal-genres">
                   {categories.slice(1).map((item) => <button type="button" key={item} onClick={() => selectCategory(item)}>{item}</button>)}
+                </div>
+                <p className="modal-nav-label">精选歌手</p>
+                <div className="modal-genres modal-artists">
+                  {officialArtists.map((artist) => <button type="button" key={artist.id} onClick={() => selectOfficialArtist(artist.id)}>{artist.name}</button>)}
                 </div>
                 <a href="#moods" onClick={() => selectNav("moods")}><span>02</span>情绪电台</a>
                 <a href="#chart" onClick={() => selectNav("chart")}><span>03</span>本周热榜</a>

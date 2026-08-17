@@ -55,6 +55,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   background-size: 100% 22px;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #24415e transparent;
 }
 .brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 800; letter-spacing: .045em; }
 .brand-dot { color: var(--red); }
@@ -80,6 +83,16 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .genre-nav button:hover, .genre-nav button.active { color: #dff7ff; transform: translateX(2px); }
 .genre-nav button.active { text-shadow: 0 0 12px rgba(112, 221, 255, .55); }
 .genre-nav small { color: #48647e; font: 7px monospace; }
+.artist-label { margin-top: 21px; }
+.artist-nav-row { position: relative; }
+.artist-nav-row .nav-link { padding-right: 38px; }
+.featured-artist-nav { margin: 4px 0 7px 31px; padding-left: 9px; border-left: 1px solid rgba(112, 221, 255, .2); display: grid; grid-template-columns: 1fr 1fr; gap: 1px 7px; }
+.featured-artist-nav:not(.open) { margin-block: 0; padding: 0; border: 0; }
+.featured-artist-nav button { min-width: 0; min-height: 23px; padding: 2px 3px; border: 0; background: transparent; color: #728aa2; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 5px; text-align: left; font-size: 8px; transition: .2s ease; }
+.featured-artist-nav button:hover, .featured-artist-nav button.active { color: #dff7ff; transform: translateX(2px); }
+.featured-artist-nav button.active { text-shadow: 0 0 12px rgba(112, 221, 255, .55); }
+.featured-artist-nav button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.featured-artist-nav small { color: #48647e; font: 6px monospace; }
 .sidebar-station { margin-top: auto; padding: 14px; border: 1px solid #24415e; background: rgba(13, 38, 64, .82); }
 .sidebar-station > span { display: inline-block; }
 .sidebar-station { font-size: 8px; letter-spacing: .13em; color: #7f98b2; }
@@ -210,7 +223,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .licensed-copy h3 em { color: var(--artist-accent); font-weight: 400; }
 .licensed-copy > p { max-width: 350px; margin: 0; color: #d0e2ef; font-size: 9px; line-height: 1.7; }
 .licensed-copy .catalog-legal { margin-top: 13px; color: #7590a6; font-size: 8px; }
-.licensed-copy a { margin-top: auto; padding-bottom: 5px; border-bottom: 1px solid rgba(143,223,255,.42); color: #d7f4ff; font-size: 9px; }
+.artist-song-links { width: 100%; margin: 16px 0 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+.artist-song-links a { margin: 0; padding: 6px 8px; border: 1px solid rgba(143,223,255,.22); color: #d7f4ff; background: rgba(255,255,255,.035); font-size: 8px; transition: .2s ease; }
+.artist-song-links a:hover { border-color: var(--artist-accent); color: white; transform: translateY(-1px); }
+.licensed-copy .artist-profile-link { margin-top: auto; padding-bottom: 5px; border-bottom: 1px solid rgba(143,223,255,.42); color: #d7f4ff; font-size: 9px; }
 .spotify-frame-wrap { min-width: 0; padding: 0; background: #08111c; }
 .spotify-frame-wrap iframe { display: block; border: 0; }
 
