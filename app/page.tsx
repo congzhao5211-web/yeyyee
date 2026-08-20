@@ -175,10 +175,8 @@ export default function Home() {
         </header>
 
         <div className="hero-content">
-          <div className="liquid-glass release-tag animate-fade-up delay-1">Session 04 · After midnight</div>
-          <h1 className="animate-fade-up delay-2">records made for<br />R&amp;B listeners.</h1>
+          <h1 className="animate-fade-up delay-2">Welcome to<br />CC&apos;s FM</h1>
           <p className="hero-copy animate-fade-up delay-3">Dark R&amp;B, neo soul, and late-night voices, selected for listeners who stay with the song after midnight.</p>
-          <div className="hero-buttons animate-fade-up delay-4"><a className="primary-button" href="#songs">Browse the shelves</a><a className="liquid-glass secondary-button" href="#artists">Selected singers</a></div>
         </div>
         <div className="edition-note animate-fade-up delay-5">R&amp;B ONLY · EST. 2026</div>
       </section>
