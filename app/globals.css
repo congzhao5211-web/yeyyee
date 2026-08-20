@@ -62,7 +62,7 @@ button { color: inherit; }
 
 .hero-content { position: relative; z-index: 10; width: min(850px, calc(100% - 40px)); margin: 0 auto; padding-top: clamp(145px,20vh,205px); display: flex; flex-direction: column; align-items: center; text-align: center; }
 .release-tag { margin-bottom: 24px; padding: 7px 16px; border-radius: 9px; color: white; background: rgba(255,255,255,.14); font-size: 12px; }
-.hero-content h1 { margin: 0; max-width: 800px; color: white; font-size: clamp(47px,6vw,82px); font-weight: 400; line-height: 1.03; letter-spacing: -.06em; text-wrap: balance; text-shadow: 0 8px 40px rgba(0,25,65,.28); }
+.hero-content h1 { margin: 0; max-width: 800px; color: white; font-size: clamp(47px,6vw,82px); font-weight: 400; line-height: 1.12; letter-spacing: .01em; text-wrap: balance; text-shadow: 0 8px 40px rgba(0,25,65,.28); }
 .hero-copy { max-width: 510px; margin: 22px 0 0; color: rgba(255,255,255,.84); font-size: clamp(14px,1.25vw,17px); line-height: 1.58; }
 .hero-buttons { margin-top: 30px; display: flex; align-items: center; gap: 10px; }
 .primary-button, .secondary-button { min-width: 154px; padding: 11px 23px; border: 0; border-radius: 13px; cursor: pointer; font-size: 13px; transition: transform .2s ease, background .2s ease; }
@@ -117,7 +117,7 @@ button { color: inherit; }
 @media (max-width: 480px) {
   .hero-shell { min-height: 700px; }
   .hero-content { align-items: flex-start; text-align: left; padding-top: 116px; }
-  .hero-content h1 { font-size: clamp(39px,12.5vw,52px); line-height: 1.04; }
+  .hero-content h1 { font-size: clamp(39px,12.5vw,52px); line-height: 1.12; }
   .hero-copy { max-width: 350px; }
   .hero-buttons { width: 100%; flex-direction: column; align-items: stretch; }
   .primary-button, .secondary-button { width: 100%; }
