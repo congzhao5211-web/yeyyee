@@ -56,9 +56,36 @@ function playTrack(title) {
   audio.src = sources[track.title];
   playerTitle.textContent = track.title;
   playerArtist.textContent = track.artist;
+  const cover = document.querySelector(".player-cover");
+  cover.style.backgroundImage = "";
+  cover.querySelector("span").textContent = "C";
+  document.querySelectorAll(".preview-track.active").forEach((item) => item.classList.remove("active"));
   audio.play().catch(() => setPlayIcon(false));
 }
+function playPreview(button) {
+  currentIndex = -1;
+  audio.src = button.dataset.previewSrc;
+  audio.load();
+  playerTitle.textContent = button.dataset.previewTitle;
+  playerArtist.textContent = button.dataset.previewArtist;
+  const cover = document.querySelector(".player-cover");
+  cover.style.backgroundImage = "url(" + button.dataset.previewArtwork + ")";
+  cover.querySelector("span").textContent = "";
+  document.querySelectorAll(".preview-track.active").forEach((item) => item.classList.remove("active"));
+  button.closest(".preview-track")?.classList.add("active");
+  audio.play().catch(() => setPlayIcon(false));
+}
+function wirePreviewButtons() {
+  document.querySelectorAll(".preview-play[data-preview-src]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.closest(".preview-track")?.classList.contains("active") && !audio.paused) audio.pause();
+      else if (button.closest(".preview-track")?.classList.contains("active")) audio.play();
+      else playPreview(button);
+    });
+  });
+}
 function step(amount) {
+  if (currentIndex < 0) return playTrack(tracks[0].title);
   const next = (currentIndex + amount + tracks.length) % tracks.length;
   playTrack(tracks[next].title);
 }
@@ -75,8 +102,22 @@ document.querySelector('[aria-label="循环播放"]')?.addEventListener("click",
   audio.loop = !audio.loop;
   event.currentTarget.classList.toggle("active-control", audio.loop);
 });
-audio.addEventListener("play", () => setPlayIcon(true));
-audio.addEventListener("pause", () => setPlayIcon(false));
+audio.addEventListener("play", () => {
+  setPlayIcon(true);
+  document.querySelector(".vinyl")?.classList.add("is-playing");
+  document.querySelector(".tonearm")?.classList.add("playing");
+  document.querySelector(".preview-track.active .mini-eq")?.classList.add("active");
+  const icon = document.querySelector(".preview-track.active .preview-icon");
+  if (icon) icon.textContent = "Ⅱ";
+});
+audio.addEventListener("pause", () => {
+  setPlayIcon(false);
+  document.querySelector(".vinyl")?.classList.remove("is-playing");
+  document.querySelector(".tonearm")?.classList.remove("playing");
+  document.querySelector(".preview-track.active .mini-eq")?.classList.remove("active");
+  const icon = document.querySelector(".preview-track.active .preview-icon");
+  if (icon) icon.textContent = "▶";
+});
 audio.addEventListener("ended", () => step(1));
 audio.addEventListener("timeupdate", () => {
   if (progress && audio.duration) progress.value = String(audio.currentTime / audio.duration * 100);
@@ -120,11 +161,12 @@ document.querySelector(".artist-toggle")?.addEventListener("click", (event) => {
 
 const artistTabs = [...document.querySelectorAll(".artist-tabs button[data-artist-id]")];
 const artistNavButtons = [...document.querySelectorAll(".featured-artist-nav button[data-artist-id]")];
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
 function selectArtist(id, shouldScroll = false) {
   const button = artistTabs.find((item) => item.dataset.artistId === id);
   if (!button) return;
   const name = button.dataset.artistName;
-  const tracks = button.dataset.artistTracks.split("|");
+  const previews = JSON.parse(button.dataset.artistPreviews);
   const section = document.querySelector(".licensed-section");
   section.style.setProperty("--artist-accent", button.dataset.artistAccent);
   artistTabs.forEach((item) => {
@@ -133,20 +175,21 @@ function selectArtist(id, shouldScroll = false) {
     item.setAttribute("aria-selected", String(active));
   });
   artistNavButtons.forEach((item) => item.classList.toggle("active", item.dataset.artistId === id));
-  document.querySelector(".licensed-copy h3").innerHTML = name + "<br><em>Top Tracks</em>";
-  document.querySelector(".artist-sample").textContent = tracks.join(" · ");
-  document.querySelector(".artist-song-links").innerHTML = tracks.map((track) => {
-    const url = "https://open.spotify.com/search/" + encodeURIComponent(name + " " + track);
-    return '<a href="' + url + '" target="_blank" rel="noreferrer">' + track + " ↗</a>";
-  }).join("");
-  document.querySelector(".artist-profile-link").href = "https://open.spotify.com/artist/" + id;
-  const iframe = document.querySelector(".spotify-frame-wrap iframe");
-  iframe.title = name + " Spotify 官方播放器";
-  iframe.src = "https://open.spotify.com/embed/artist/" + id + "?utm_source=generator&theme=0";
+  document.querySelector(".licensed-copy h3").innerHTML = escapeHtml(name) + "<br><em>Listening Room</em>";
+  document.querySelector(".artist-sample").textContent = "点击右侧任意歌曲，直接试听 30 秒片段。";
+  const deck = document.querySelector(".preview-deck");
+  deck.innerHTML = previews.map((preview, index) => '<article class="preview-track">' +
+    '<button class="preview-play" type="button" aria-label="试听 ' + escapeHtml(preview.title) + '" data-preview-src="' + escapeHtml(preview.src) + '" data-preview-title="' + escapeHtml(preview.title) + '" data-preview-artist="' + escapeHtml(name) + '" data-preview-artwork="' + escapeHtml(preview.artwork) + '">' +
+    '<img src="' + escapeHtml(preview.artwork) + '" alt=""><span class="preview-icon">▶</span></button>' +
+    '<div class="preview-track-copy"><small>0' + (index + 1) + ' / 30 SEC PREVIEW</small><strong>' + escapeHtml(preview.title) + '</strong><span>' + escapeHtml(name) + ' · ' + escapeHtml(button.dataset.artistLane) + '</span></div>' +
+    '<span class="mini-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
+    '<a href="' + escapeHtml(preview.url) + '" target="_blank" rel="noreferrer" aria-label="在 Apple Music 查看 ' + escapeHtml(preview.title) + '">↗</a></article>').join("");
+  wirePreviewButtons();
   if (shouldScroll) section.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 artistTabs.forEach((button) => button.addEventListener("click", () => selectArtist(button.dataset.artistId)));
 artistNavButtons.forEach((button) => button.addEventListener("click", () => selectArtist(button.dataset.artistId, true)));
+wirePreviewButtons();
 document.querySelector('.search-box input')?.addEventListener("input", (event) => {
   filterCards("全部", event.currentTarget.value);
   if (event.currentTarget.value) document.querySelector("#picks")?.scrollIntoView({ behavior: "smooth" });

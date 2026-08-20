@@ -11,18 +11,18 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: baseUrl,
     title: "dawn.CC.FM — R&B Only",
-    description: "只播放 R&B 的深夜音乐空间。Neo Soul、Alternative R&B、中文 R&B 与经典慢歌。",
+    description: "深海蓝色的 R&B 唱片体验。为安静聆听者精选 Dark R&B、Neo Soul 与午夜人声。",
     openGraph: {
       title: "dawn.CC.FM — R&B Only",
-      description: "午夜之后，灵魂开始发声。",
+      description: "records cut for the calm listener.",
       type: "website",
-      images: [{ url: new URL("/og.png", baseUrl).toString(), width: 1536, height: 1024, alt: "dawn.CC.FM R&B Only" }],
+      images: [{ url: new URL("/og-v2.png", baseUrl).toString(), width: 1536, height: 1024, alt: "dawn.CC.FM blue vinyl social card" }],
     },
     twitter: {
       card: "summary_large_image",
       title: "dawn.CC.FM — R&B Only",
-      description: "午夜之后，灵魂开始发声。",
-      images: [new URL("/og.png", baseUrl).toString()],
+      description: "records cut for the calm listener.",
+      images: [new URL("/og-v2.png", baseUrl).toString()],
     },
   };
 }
