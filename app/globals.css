@@ -1,15 +1,15 @@
 @import url("https://db.onlinewebfonts.com/c/a64ff11d2c24584c767f6257e880dc65?family=Helvetica+Regular");
 
 :root {
-  --blue-950: #03172b;
-  --blue-900: #05284a;
+  --blue-950: #17231f;
+  --blue-900: #243b33;
   --blue-700: #125bd2;
   --blue-500: #3c8df2;
 }
 
 * { box-sizing: border-box; }
-html { font-family: "Helvetica Regular", Helvetica, Arial, sans-serif; background: var(--blue-950); }
-body { margin: 0; min-width: 320px; color: white; background: var(--blue-950); }
+html { font-family: "Helvetica Regular", Helvetica, Arial, sans-serif; background: #17231f; }
+body { margin: 0; min-width: 320px; color: white; background: #17231f; }
 button, a { font: inherit; }
 button { color: inherit; }
 
@@ -20,15 +20,15 @@ button { color: inherit; }
   min-height: 620px;
   overflow: hidden;
   isolation: isolate;
-  background: radial-gradient(circle at 73% 28%, rgba(50,147,255,.35), transparent 34%), linear-gradient(145deg, #061d37, #0a4d84 68%, #08223c);
+  background: linear-gradient(145deg, #667b70, #33483f 62%, #17231f);
 }
 .video-field { position: absolute; z-index: 0; inset: -4%; overflow: hidden; transform: scale(1.08); transform-origin: center; }
 .background-video, .background-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .45s ease; }
 .background-video.is-hidden { opacity: 0; }
 .background-canvas { opacity: 0; }
 .background-canvas.is-visible { opacity: 1; }
-.blue-wash { position: absolute; z-index: 1; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 38%, rgba(30,128,216,.17), transparent 38%), linear-gradient(105deg, rgba(1,15,35,.82), rgba(3,37,74,.55) 43%, rgba(7,83,137,.42)), rgba(9,65,120,.25); mix-blend-mode: multiply; }
-.blue-wash::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,13,29,.28), transparent 32%, transparent 62%, rgba(0,13,29,.65)); }
+.blue-wash { position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(105deg, rgba(10,16,13,.62) 0%, rgba(10,16,13,.25) 46%, rgba(10,16,13,.1) 100%); }
+.blue-wash::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,9,7,.22), transparent 32%, transparent 62%, rgba(4,9,7,.52)); }
 .grain { position: absolute; z-index: 2; inset: 0; pointer-events: none; opacity: .14; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E"); }
 
 .liquid-glass { position: relative; overflow: hidden; border: none; background: rgba(255,255,255,.06); background-blend-mode: luminosity; box-shadow: inset 0 1px 1px rgba(255,255,255,.12), 0 14px 44px rgba(0,22,55,.14); backdrop-filter: blur(10px) saturate(1.1); -webkit-backdrop-filter: blur(10px) saturate(1.1); }
