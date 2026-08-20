@@ -175,7 +175,7 @@ export default function Home() {
         </header>
 
         <div className="hero-content">
-          <h1 className="animate-fade-up delay-2">Welcome to<br />CC&apos;s FM</h1>
+          <h1 className="animate-fade-up delay-2">Welcome to CC&apos;s FM</h1>
           <p className="hero-copy animate-fade-up delay-3">Dark R&amp;B, neo soul, and late-night voices, selected for listeners who stay with the song after midnight.</p>
         </div>
         <div className="edition-note animate-fade-up delay-5">R&amp;B ONLY · EST. 2026</div>
